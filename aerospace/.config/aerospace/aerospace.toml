@@ -1,0 +1,46 @@
+# ~/.config/aerospace/aerospace.toml
+
+# --------------------------------
+# Main keybindings (mode.main)
+# --------------------------------
+[mode.main.binding]
+# switch workspaces
+alt-1 = "workspace 1"
+alt-2 = "workspace 2"
+alt-3 = "workspace 3"
+
+# move focused window to workspace
+alt-shift-1 = "move-node-to-workspace 1"
+alt-shift-2 = "move-node-to-workspace 2"
+alt-shift-3 = "move-node-to-workspace 3"
+
+# window navigation (optional but useful)
+alt-h = "focus left"
+alt-j = "focus down"
+alt-k = "focus up"
+alt-l = "focus right"
+
+# toggle floating/tiling
+alt-shift-f = "fullscreen"
+
+# you can add more here...
+
+# --------------------------------
+# Window detection rules
+# --------------------------------
+
+# Terminal = workspace 1
+[[on-window-detected]]
+if.app-id = "com.mitchellh.ghostty"
+run = "move-node-to-workspace 1"
+
+# Browser = workspace 2
+[[on-window-detected]]
+if.app-id = "com.apple.Safari"
+run = "move-node-to-workspace 2"
+
+# Everything else = workspace 3
+[[on-window-detected]]
+if.app-id = "*"
+run = "move-node-to-workspace 3"
+

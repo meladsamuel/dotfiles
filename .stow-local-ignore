@@ -1,0 +1,31 @@
+# Git metadata
+\.git
+\.gitignore
+
+# Documentation
+^/README\.md
+^/README$
+
+# Scripts and build files
+^/install\.sh
+^/Makefile
+^/LICENSE
+
+# macOS
+\.DS_Store
+
+# Claude runtime data (exclude from stowing)
+\.claude/history\.jsonl
+\.claude/debug
+\.claude/downloads
+\.claude/plans
+\.claude/projects
+\.claude/session-env
+\.claude/shell-snapshots
+\.claude/statsig
+\.claude/todos
+
+# VS Code runtime/cache data
+workspaceStorage
+globalStorage
+History

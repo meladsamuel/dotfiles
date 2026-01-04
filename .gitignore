@@ -1,0 +1,30 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Claude runtime data (exclude from version control)
+claude/.claude/history.jsonl
+claude/.claude/debug/
+claude/.claude/downloads/
+claude/.claude/plans/
+claude/.claude/projects/
+claude/.claude/session-env/
+claude/.claude/shell-snapshots/
+claude/.claude/statsig/
+claude/.claude/todos/
+
+# VS Code workspace storage
+vscode/Library/Application Support/Code/User/globalStorage/
+vscode/Library/Application Support/Code/User/History/
+vscode/Library/Application Support/Code/User/workspaceStorage/
+
+# Backup files
+*.backup
+*.bak
+*~
+
+# Temporary files
+*.tmp
+.*.swp
+.*.swo
