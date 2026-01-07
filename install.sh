@@ -24,13 +24,13 @@ print_header "================================================"
 echo ""
 
 # Check if GNU Stow is installed
-if ! command -v stow &> /dev/null; then
-    print_error "GNU Stow is not installed!"
-    echo ""
-    echo "To install on macOS:"
-    echo "  brew install stow"
-    echo ""
-    exit 1
+if ! command -v stow &>/dev/null; then
+  print_error "GNU Stow is not installed!"
+  echo ""
+  echo "To install on macOS:"
+  echo "  brew install stow"
+  echo ""
+  exit 1
 fi
 
 print_success "GNU Stow is installed"
@@ -38,17 +38,18 @@ echo ""
 
 # Array of packages to stow
 PACKAGES=(
-    "zsh"
-    "git"
-    "aerospace"
-    "vscode"
-    "claude"
+  "zsh"
+  "git"
+  "aerospace"
+  "vscode"
+  "claude"
+  "nvim"
 )
 
 # Ask user which packages to install
 print_header "Available packages:"
 for i in "${!PACKAGES[@]}"; do
-    echo "  $((i+1)). ${PACKAGES[$i]}"
+  echo "  $((i + 1)). ${PACKAGES[$i]}"
 done
 echo ""
 
@@ -56,21 +57,21 @@ read -p "Install all packages? [Y/n] " -n 1 -r
 echo ""
 
 if [[ $REPLY =~ ^[Nn]$ ]]; then
-    # Interactive mode - ask for each package
-    SELECTED_PACKAGES=()
+  # Interactive mode - ask for each package
+  SELECTED_PACKAGES=()
+  echo ""
+  print_info "Select packages to install:"
+  echo ""
+  for package in "${PACKAGES[@]}"; do
+    read -p "  Install $package? [Y/n] " -n 1 -r
     echo ""
-    print_info "Select packages to install:"
-    echo ""
-    for package in "${PACKAGES[@]}"; do
-        read -p "  Install $package? [Y/n] " -n 1 -r
-        echo ""
-        if [[ ! $REPLY =~ ^[Nn]$ ]]; then
-            SELECTED_PACKAGES+=("$package")
-        fi
-    done
+    if [[ ! $REPLY =~ ^[Nn]$ ]]; then
+      SELECTED_PACKAGES+=("$package")
+    fi
+  done
 else
-    # Install all packages
-    SELECTED_PACKAGES=("${PACKAGES[@]}")
+  # Install all packages
+  SELECTED_PACKAGES=("${PACKAGES[@]}")
 fi
 
 echo ""
@@ -85,23 +86,23 @@ STOWED_COUNT=0
 FAILED_COUNT=0
 
 for package in "${SELECTED_PACKAGES[@]}"; do
-    print_info "Stowing $package..."
+  print_info "Stowing $package..."
 
-    if stow -v "$package" 2>&1 | grep -q "LINK"; then
-        print_success "$package stowed successfully"
-        ((STOWED_COUNT++))
+  if stow -v "$package" 2>&1 | grep -q "LINK"; then
+    print_success "$package stowed successfully"
+    ((STOWED_COUNT++))
+  else
+    # Check if it's already stowed
+    if stow -v "$package" 2>&1 | grep -q "already"; then
+      print_success "$package is already stowed"
+      ((STOWED_COUNT++))
     else
-        # Check if it's already stowed
-        if stow -v "$package" 2>&1 | grep -q "already"; then
-            print_success "$package is already stowed"
-            ((STOWED_COUNT++))
-        else
-            print_error "Failed to stow $package"
-            echo "  You may need to manually resolve conflicts"
-            ((FAILED_COUNT++))
-        fi
+      print_error "Failed to stow $package"
+      echo "  You may need to manually resolve conflicts"
+      ((FAILED_COUNT++))
     fi
-    echo ""
+  fi
+  echo ""
 done
 
 echo ""
@@ -112,7 +113,7 @@ echo ""
 echo "Summary:"
 echo "  Packages stowed: $STOWED_COUNT"
 if [ $FAILED_COUNT -gt 0 ]; then
-    echo "  Packages failed: $FAILED_COUNT"
+  echo "  Packages failed: $FAILED_COUNT"
 fi
 echo ""
 echo "Useful commands:"

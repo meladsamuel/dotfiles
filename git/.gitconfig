@@ -1,6 +1,6 @@
 [user]
-    name = YOUR_NAME
-    email = YOUR_EMAIL
+    name = Melad Samuel
+    email = meladsamuel2@gmail.com
 
 [core]
     editor = code --wait
@@ -9,7 +9,7 @@
     pager = less -FRX
 
 [init]
-    defaultBranch = main
+    defaultBranch = master
 
 [pull]
     rebase = false

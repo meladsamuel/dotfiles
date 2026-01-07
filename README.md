@@ -13,15 +13,15 @@ Personal macOS configuration files managed with [GNU Stow](https://www.gnu.org/s
 ### Quick Install (All Packages)
 
 ```bash
-git clone <your-repo-url> ~/Work/dotfiles
-cd ~/Work/dotfiles
+git clone <your-repo-url> ~/dotfiles
+cd ~/dotfiles
 ./install.sh
 ```
 
 ### Manual Installation (Selective Packages)
 
 ```bash
-cd ~/Work/dotfiles
+cd ~/dotfiles
 
 # Install individual packages
 stow zsh
@@ -106,7 +106,7 @@ GNU Stow creates symlinks from your home directory to files in this repository.
 dotfiles/zsh/.zprofile
 
 # After running: stow zsh
-~/.zprofile -> ~/Work/dotfiles/zsh/.zprofile
+~/.zprofile -> ~/dotfiles/zsh/.zprofile
 ```
 
 Changes made to files in the dotfiles directory are immediately reflected in your home directory since they're symlinked.
@@ -134,7 +134,7 @@ Just edit the files in the dotfiles directory. Changes are immediately reflected
 
 ```bash
 # Edit the file in dotfiles
-vim ~/Work/dotfiles/zsh/.zprofile
+vim ~/dotfiles/zsh/.zprofile
 
 # Changes are instantly available in ~/.zprofile
 ```
@@ -142,7 +142,7 @@ vim ~/Work/dotfiles/zsh/.zprofile
 ### Removing a Package
 
 ```bash
-cd ~/Work/dotfiles
+cd ~/dotfiles
 stow -D <package-name>
 ```
 
@@ -153,7 +153,7 @@ This removes the symlinks but keeps the files in the dotfiles directory.
 If you've modified the package structure or pulled updates:
 
 ```bash
-cd ~/Work/dotfiles
+cd ~/dotfiles
 stow -R <package-name>
 ```
 
@@ -173,7 +173,7 @@ GNU Stow handles nested `.config/` directories intelligently:
 **Example:**
 ```
 ~/.config/
-├── aerospace/ -> ~/Work/dotfiles/aerospace/.config/aerospace/
+├── aerospace/ -> ~/dotfiles/aerospace/.config/aerospace/
 └── other-app/ (not managed by dotfiles)
 ```
 
@@ -197,7 +197,7 @@ Check if a file is properly symlinked:
 
 ```bash
 ls -la ~/.zprofile
-# Should show: .zprofile -> /Users/meladsamuel/Work/dotfiles/zsh/.zprofile
+# Should show: .zprofile -> /Users/meladsamuel/dotfiles/zsh/.zprofile
 ```
 
 ### Dry Run
@@ -205,7 +205,7 @@ ls -la ~/.zprofile
 Test what Stow will do without making changes:
 
 ```bash
-cd ~/Work/dotfiles
+cd ~/dotfiles
 stow -n -v zsh
 ```
 
@@ -257,8 +257,8 @@ source ~/.zprofile
 
 1. Clone the repository:
    ```bash
-   git clone <your-repo-url> ~/Work/dotfiles
-   cd ~/Work/dotfiles
+   git clone <your-repo-url> ~/dotfiles
+   cd ~/dotfiles
    ```
 
 2. Install GNU Stow:
