@@ -125,5 +125,6 @@
   "editor.renderControlCharacters": false,
   "extensions.experimental.affinity": {
     "asvetliakov.vscode-neovim": 1
-  }
+  },
+  "dart.flutterSdkPath": "/Users/meladsamuel/flutter"
 }

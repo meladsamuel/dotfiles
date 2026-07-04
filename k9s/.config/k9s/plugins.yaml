@@ -1,0 +1,69 @@
+plugins:
+  # Shell in pod with toolbox (Ctrl+T key)
+  toolbox-shell:
+    shortCut: Ctrl-T
+    description: "Toolbox shell (zsh→bash→sh fallback)"
+    scopes: [po]
+    command: kubectl
+    args:
+      - debug
+      - $NAME
+      - -n
+      - $NAMESPACE
+      - --image=meladsamuel/k8s-toolbox:latest
+      - --profile=general
+      - --share-processes
+      - -it
+      - --
+      - zsh
+  # Shell on node with toolbox (Shift+D)
+  shell-node:
+    shortCut: Shift-D
+    description: Shell into node with toolbox
+    scopes:
+      - nodes
+    command: kubectl
+    background: false
+    args:
+      - debug
+      - node/$NAME
+      - --image=meladsamuel/k8s-toolbox:latest
+      - --privileged=true
+      - --share-processes=true
+      - --stdin=true
+      - --tty=true
+      - --
+      - chroot
+      - /host
+      - zsh
+
+  # Rollout history (Ctrl+R)
+  rollout-history:
+    shortCut: Ctrl-R
+    description: Show rollout history
+    scopes:
+      - deployments
+    command: kubectl
+    background: false
+    args:
+      - rollout
+      - history
+      - deployment/$NAME
+      - -n
+      - $NAMESPACE
+
+  # Port forward (Ctrl+P)
+  port-forward:
+    shortCut: Ctrl-P
+    description: Port forward 8080 to localhost:8080
+    scopes:
+      - pods
+    command: kubectl
+    background: true
+    args:
+      - port-forward
+      - -n
+      - $NAMESPACE
+      - $NAME
+      - 8080:8080
+

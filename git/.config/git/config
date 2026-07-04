@@ -4,7 +4,7 @@
 
 [core]
     editor = code --wait
-    excludesfile = ~/.gitignore_global
+    excludesfile = ~/.config/git/ignore
     autocrlf = input
     pager = less -FRX
 
@@ -73,3 +73,7 @@
 
 [mergetool "vscode"]
     cmd = code --wait $MERGED
+
+[include]
+    # Machine-local settings (safe.directory etc.) - not tracked
+    path = ~/.config/git/config.local

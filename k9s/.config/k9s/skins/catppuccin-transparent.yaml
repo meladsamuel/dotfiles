@@ -1,0 +1,102 @@
+# Catppuccin Mocha Theme for k9s with Transparent Background
+# ===========================================================
+# Based on Catppuccin color palette
+# https://github.com/catppuccin/catppuccin
+
+k9s:
+  body:
+    fgColor: "#cdd6f4"        # Text (Catppuccin text)
+    bgColor: "default"        # Transparent background
+    logoColor: "#f38ba8"      # Pink (Catppuccin pink)
+  prompt:
+    fgColor: "#cdd6f4"        # Text
+    bgColor: "default"        # Transparent
+    suggestColor: "#6c7086"   # Surface2 (Catppuccin surface2)
+  info:
+    fgColor: "#89b4fa"        # Blue (Catppuccin blue)
+    sectionColor: "#f9e2af"   # Yellow (Catppuccin yellow)
+  dialog:
+    fgColor: "#cdd6f4"        # Text
+    bgColor: "#313244"        # Surface0 (Catppuccin surface0)
+    buttonFgColor: "#1e1e2e"  # Base (Catppuccin base)
+    buttonBgColor: "#89b4fa"  # Blue
+    buttonFocusFgColor: "#1e1e2e" # Base
+    buttonFocusBgColor: "#f38ba8" # Pink
+    labelFgColor: "#f9e2af"   # Yellow
+    fieldFgColor: "#cdd6f4"   # Text
+  frame:
+    border:
+      fgColor: "#585b70"      # Surface1 (Catppuccin surface1)
+      focusColor: "#89b4fa"   # Blue (focused border)
+    menu:
+      fgColor: "#cdd6f4"      # Text
+      keyColor: "#f38ba8"     # Pink (hotkeys)
+      numKeyColor: "#f9e2af"  # Yellow (numbers)
+    crumbs:
+      fgColor: "#89b4fa"      # Blue
+      bgColor: "default"      # Transparent
+      activeColor: "#f38ba8"  # Pink (active crumb)
+    status:
+      newColor: "#a6e3a1"     # Green (Catppuccin green)
+      modifyColor: "#f9e2af"  # Yellow
+      addColor: "#89b4fa"     # Blue
+      deleteColor: "#f38ba8"  # Pink
+      pendingColor: "#fab387" # Peach (Catppuccin peach)
+      errorColor: "#f38ba8"   # Pink
+      highlightColor: "#89dceb" # Sky (Catppuccin sky)
+      killColor: "#6c7086"    # Surface2
+      completedColor: "#6c7086" # Surface2
+    title:
+      fgColor: "#cdd6f4"      # Text
+      bgColor: "default"      # Transparent
+      highlightColor: "#f38ba8" # Pink
+      counterColor: "#89b4fa" # Blue
+      filterColor: "#f9e2af"  # Yellow
+  views:
+    charts:
+      bgColor: "default"      # Transparent
+      defaultDialColors:
+        - "#89b4fa"           # Blue
+        - "#a6e3a1"           # Green
+        - "#f9e2af"           # Yellow
+        - "#f38ba8"           # Pink
+        - "#cba6f7"           # Mauve (Catppuccin mauve)
+        - "#fab387"           # Peach
+        - "#89dceb"           # Sky
+      defaultChartColors:
+        - "#89b4fa"           # Blue
+        - "#a6e3a1"           # Green
+        - "#f9e2af"           # Yellow
+        - "#f38ba8"           # Pink
+        - "#cba6f7"           # Mauve
+        - "#fab387"           # Peach
+        - "#89dceb"           # Sky
+    table:
+      fgColor: "#cdd6f4"      # Text
+      bgColor: "default"      # Transparent
+      header:
+        fgColor: "#89b4fa"    # Blue
+        bgColor: "default"    # Transparent
+        sorterColor: "#f38ba8" # Pink
+      cursor:
+        fgColor: "#1e1e2e"    # Base (dark text on cursor)
+        bgColor: "#89b4fa"    # Blue (cursor background)
+      markColor: "#f9e2af"    # Yellow (marked items)
+    xray:
+      fgColor: "#cdd6f4"      # Text
+      bgColor: "default"      # Transparent
+      cursorColor: "#89b4fa"  # Blue
+      graphicColor: "#f38ba8" # Pink
+      showIcons: false
+    yaml:
+      keyColor: "#89b4fa"     # Blue (YAML keys)
+      colonColor: "#6c7086"   # Surface2 (colons)
+      valueColor: "#a6e3a1"   # Green (YAML values)
+    logs:
+      fgColor: "#cdd6f4"      # Text
+      bgColor: "default"      # Transparent
+      indicator:
+        fgColor: "#89b4fa"    # Blue
+        bgColor: "default"    # Transparent
+        toggleOnColor: "#a6e3a1" # Green
+        toggleOffColor: "#6c7086" # Surface2
