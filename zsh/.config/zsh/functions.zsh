@@ -44,6 +44,21 @@ fd() {
 }
 
 # =============================================================================
+# Tmux
+# =============================================================================
+
+# If we're already inside a tmux session, load an extra config that switches
+# the new (nested) session's prefix to C-a so it doesn't collide with the
+# outer session's C-b.
+tmux() {
+    if [[ -n "$TMUX" ]]; then
+        command tmux -f "$HOME/.config/tmux/tmux.conf" -f "$HOME/.config/tmux/tmux.nested.conf" "$@"
+    else
+        command tmux "$@"
+    fi
+}
+
+# =============================================================================
 # Utility Functions
 # =============================================================================
 
