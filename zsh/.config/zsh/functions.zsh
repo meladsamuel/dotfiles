@@ -102,3 +102,18 @@ disk_usage() {
         du -sh * | sort -hr
     fi
 }
+
+# =============================================================================
+# RTL / BiDi Text (Ghostty has no native BiDi support)
+# =============================================================================
+
+# View RTL (Arabic/Hebrew) text in correct visual order.
+# Usage: rtl file.txt   or   some-command | rtl
+rtl() {
+    fribidi --nopad "$@"
+}
+
+# Page through an RTL file with correct ordering
+rless() {
+    fribidi "$@" | less -FRX
+}
