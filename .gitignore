@@ -3,6 +3,12 @@
 .AppleDouble
 .LSOverride
 
+# Tmux plugins (managed by tpm) - keep only custom scripts tracked
+tmux/.config/tmux/plugins/*
+!tmux/.config/tmux/plugins/tmux
+tmux/.config/tmux/plugins/tmux/*
+!tmux/.config/tmux/plugins/tmux/custom
+
 # Claude runtime data (exclude from version control)
 claude/.claude.json
 .claude/settings.local.json
