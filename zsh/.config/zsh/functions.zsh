@@ -117,3 +117,18 @@ rtl() {
 rless() {
     fribidi "$@" | less -FRX
 }
+
+# =============================================================================
+# Nested tmux
+# =============================================================================
+
+# Running plain `tmux` inside a session starts/attaches a child session on a
+# separate socket. tmux.conf detects the nesting and gives the child C-a as
+# prefix (the outer session keeps C-b). Any other invocation passes through.
+tmux() {
+    if [[ -n "$TMUX" && $# -eq 0 ]]; then
+        command tmux -L sub new-session -A -s sub
+    else
+        command tmux "$@"
+    fi
+}
