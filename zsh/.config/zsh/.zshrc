@@ -99,6 +99,10 @@ bindkey '^X^E' edit-command-line
 # ============================================================================
 _load_plugin() {
     local plugin_path="$1"
+    local plugin_repo="$2"
+    if [[ ! -f "$plugin_path" && -n "$plugin_repo" ]]; then
+        git clone --depth 1 "$plugin_repo" "${plugin_path:h}" &>/dev/null
+    fi
     if [[ -f "$plugin_path" ]]; then
         source "$plugin_path"
     fi
@@ -108,7 +112,7 @@ _load_plugin() {
 # Load Plugins (Manual Management)
 # ============================================================================
 # Load autosuggestions first
-_load_plugin "${ZDOTDIR}/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh"
+_load_plugin "${ZDOTDIR}/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh" "https://github.com/zsh-users/zsh-autosuggestions"
 
 # Configure zsh-autosuggestions
 export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=240'
@@ -118,7 +122,7 @@ ZSH_AUTOSUGGEST_CLEAR_WIDGETS+=(vi-cmd-mode)
 ZSH_AUTOSUGGEST_ACCEPT_WIDGETS=("${(@)ZSH_AUTOSUGGEST_ACCEPT_WIDGETS:#vi-forward-char}")
 
 # Load fzf-tab (before compinit would be ideal, but after is fine)
-_load_plugin "${ZDOTDIR}/plugins/fzf-tab/fzf-tab.plugin.zsh"
+_load_plugin "${ZDOTDIR}/plugins/fzf-tab/fzf-tab.plugin.zsh" "https://github.com/Aloxaf/fzf-tab"
 
 # ============================================================================
 # Load Modular Configuration Files
@@ -171,7 +175,7 @@ export PATH="/Users/meladsamuel/.antigravity/antigravity/bin:$PATH"
 # ============================================================================
 # Load Syntax Highlighting (MUST be last)
 # ============================================================================
-_load_plugin "${ZDOTDIR}/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+_load_plugin "${ZDOTDIR}/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" "https://github.com/zsh-users/zsh-syntax-highlighting"
 
 # Configure zsh-syntax-highlighting
 ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets pattern cursor)

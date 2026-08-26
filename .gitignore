@@ -9,6 +9,9 @@ tmux/.config/tmux/plugins/*
 tmux/.config/tmux/plugins/tmux/*
 !tmux/.config/tmux/plugins/tmux/custom
 
+# Zsh plugins (auto-cloned by .zshrc, not tracked)
+zsh/.config/zsh/plugins/*
+
 # Claude runtime data (exclude from version control)
 claude/.claude.json
 .claude/settings.local.json
