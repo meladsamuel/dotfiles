@@ -172,6 +172,9 @@ export PATH="/opt/homebrew/opt/postgresql@17/bin:$PATH"
 # Antigravity
 export PATH="/Users/meladsamuel/.antigravity/antigravity/bin:$PATH"
 
+# Neovim (prebuilt Linux release, e.g. manually installed in containers)
+[[ -d "/opt/nvim-linux-x86_64/bin" ]] && export PATH="/opt/nvim-linux-x86_64/bin:$PATH"
+
 # ============================================================================
 # Load Syntax Highlighting (MUST be last)
 # ============================================================================
@@ -191,3 +194,5 @@ ZSH_HIGHLIGHT_STYLES[globbing]='fg=yellow'
 # Load Local Configuration (machine-specific, git-ignored)
 # ============================================================================
 [[ -f "${ZDOTDIR}/local.zsh" ]] && source "${ZDOTDIR}/local.zsh"
+
+. "$HOME/.local/share/../bin/env"
