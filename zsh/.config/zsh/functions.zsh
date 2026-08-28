@@ -132,3 +132,23 @@ tmux() {
         command tmux "$@"
     fi
 }
+
+# =============================================================================
+# SSH inside tmux
+# =============================================================================
+
+# Hide the local tmux status bar for the duration of an SSH session, so it
+# doesn't double up with the remote server's own tmux status line (which
+# marks itself with a server icon, see tmux.conf's SSH_TTY block). Scoped to
+# the current session (not -g) so other local sessions are unaffected.
+ssh() {
+    if [[ -n "$TMUX" ]]; then
+        command tmux set-option status off
+        command ssh "$@"
+        local ret=$?
+        command tmux set-option status on
+        return $ret
+    else
+        command ssh "$@"
+    fi
+}
