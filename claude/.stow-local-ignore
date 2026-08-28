@@ -1,0 +1,43 @@
+# Stow ignore list for the `claude` package.
+# NOTE: a local ignore file REPLACES stow's built-in defaults, so the
+# standard VCS/doc patterns are repeated here.
+
+# --- stow defaults ---
+\.git
+\.gitignore
+\.gitmodules
+\.svn
+\.hg
+CVS
+.+~
+\#.*\#
+^/README.*
+^/LICENSE.*
+^/COPYING
+
+# --- macOS ---
+\.DS_Store
+
+# --- Claude Code runtime data (never belongs in dotfiles) ---
+# CLAUDE_CONFIG_DIR is ~/.config/claude, so these live under .config/claude/.
+^/\.claude\.json$
+^/\.claude\.json\.backup$
+^/\.config/claude/history\.jsonl$
+^/\.config/claude/debug$
+^/\.config/claude/downloads$
+^/\.config/claude/file-history$
+^/\.config/claude/paste-cache$
+^/\.config/claude/plans$
+^/\.config/claude/plugins$
+^/\.config/claude/projects$
+^/\.config/claude/sessions$
+^/\.config/claude/session-env$
+^/\.config/claude/shell-snapshots$
+^/\.config/claude/statsig$
+^/\.config/claude/telemetry$
+^/\.config/claude/todos$
+^/\.config/claude/ide$
+^/\.config/claude/jobs$
+^/\.config/claude/cache$
+^/\.config/claude/backups$
+^/\.config/claude/daemon$

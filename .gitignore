@@ -12,19 +12,19 @@ tmux/.config/tmux/plugins/tmux/*
 # Zsh plugins (auto-cloned by .zshrc, not tracked)
 zsh/.config/zsh/plugins/*
 
-# Claude runtime data (exclude from version control)
-claude/.claude.json
+# Repo-local Claude settings
 .claude/settings.local.json
-claude/.config/claude/history.jsonl
-claude/.config/claude/debug/
-claude/.config/claude/downloads/
-claude/.config/claude/file-history/
-claude/.config/claude/plans/
-claude/.config/claude/projects/
-claude/.config/claude/session-env/
-claude/.config/claude/shell-snapshots/
-claude/.config/claude/statsig/
-claude/.config/claude/todos/
+
+# Claude Code (CLAUDE_CONFIG_DIR is ~/.config/claude).
+# Allowlist: the config dir is mostly runtime data (sessions, transcripts,
+# caches, plugin clones), so ignore everything and opt in the hand-written
+# files by name. Add new config here as it appears.
+claude/**
+!claude/.stow-local-ignore
+!claude/.config/
+!claude/.config/claude/
+!claude/.config/claude/settings.json
+!claude/.config/claude/statusline-command.sh
 
 # VS Code workspace storage
 vscode/Library/Application Support/Code/User/globalStorage/
