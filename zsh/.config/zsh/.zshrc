@@ -195,4 +195,4 @@ ZSH_HIGHLIGHT_STYLES[globbing]='fg=yellow'
 # ============================================================================
 [[ -f "${ZDOTDIR}/local.zsh" ]] && source "${ZDOTDIR}/local.zsh"
 
-. "$HOME/.local/share/../bin/env"
+[[ -f "$HOME/.local/bin/env" ]] && . "$HOME/.local/bin/env"
